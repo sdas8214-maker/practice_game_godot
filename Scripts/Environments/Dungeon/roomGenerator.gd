@@ -198,7 +198,7 @@ func generate_boundaries(atlas: TileSetAtlasSource) -> void:
 	)
 
 	place_vertical_wall_segment(
-		0, midpoint + 2, room_height - midpoint - 2,
+		0, midpoint + 4, room_height - midpoint - 4,
 		left_wall_tiles, left_wall_alternatives, atlas
 	)
 
@@ -208,7 +208,7 @@ func generate_boundaries(atlas: TileSetAtlasSource) -> void:
 	)
 
 	place_vertical_wall_segment(
-		room_width, midpoint + 2, room_height - midpoint - 2,
+		room_width, midpoint + 4, room_height - midpoint - 4,
 		right_wall_tiles, right_wall_alternatives, atlas
 	)
 
