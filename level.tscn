@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cpgh3dtdxrjmu"]
+
+[node name="Level" type="Node2D" unique_id=1136367079]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=759898414]
