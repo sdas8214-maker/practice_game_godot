@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cpgh3dtdxrjmu"]
+
+[ext_resource type="Script" uid="uid://c6dx6k2ltksyt" path="res://Scripts/Environments/Dungeon/dungeonGenerator.gd" id="1_c1otl"]
+[ext_resource type="PackedScene" uid="uid://cp32oprdp43n1" path="res://Scenes/Environments/Dungeon/room.tscn" id="2_10ur8"]
+[ext_resource type="PackedScene" uid="uid://bclkt3j51vh3r" path="res://Scenes/Characters/Player/player.tscn" id="3_csc6n"]
+
+[node name="Dungeon" type="Node2D" unique_id=1136367079]
+
+[node name="DungeonGenerator" type="Node2D" parent="." unique_id=413256298]
+script = ExtResource("1_c1otl")
+room_scene = ExtResource("2_10ur8")
+player_scene = ExtResource("3_csc6n")

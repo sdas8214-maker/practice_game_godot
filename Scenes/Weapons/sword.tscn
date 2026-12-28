@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx4lbatvgirkk"]
 
 [ext_resource type="Script" uid="uid://cvloxeuwvgmt" path="res://Scripts/Weapons/sword.gd" id="1_v4uo3"]
-[ext_resource type="Texture2D" uid="uid://bppisduufxqpn" path="res://Sprites/weapon_sword.png" id="2_v4uo3"]
+[ext_resource type="Texture2D" uid="uid://bppisduufxqpn" path="res://Assets/Sprites/weapon_sword.png" id="2_v4uo3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(51, 16)

@@ -2,8 +2,6 @@ extends Weapon
 class_name Sword
 
 func _ready() -> void:
-	super._ready()
-
 	damage = 25.0
 
 	attack_animations = [

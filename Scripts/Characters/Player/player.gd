@@ -3,7 +3,6 @@ extends Character
 const DEFAULT_WEAPON = preload("res://Scenes/Weapons/sword.tscn")
 func _ready() -> void:
 	super._ready()
-	
 	stats = DefaultStats.new(self)
 	movement = BipedMovement.new(self)
 	combat = DefaultCombat.new(self)

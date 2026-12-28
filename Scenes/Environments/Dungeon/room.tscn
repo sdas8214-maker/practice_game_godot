@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cp32oprdp43n1"]
+
+[ext_resource type="Script" uid="uid://fnm5wn4c2lhd" path="res://Scripts/Environments/Dungeon/roomGenerator.gd" id="1_g4hdk"]
+[ext_resource type="TileSet" uid="uid://ct0fohuxmk1w1" path="res://Assets/Tilesets/dungeon.tres" id="2_f7xey"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7xey"]
+
+[node name="Room" type="Node2D" unique_id=1501228619]
+script = ExtResource("1_g4hdk")
+room_width = 24
+room_height = 24
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=374611730]
+tile_set = ExtResource("2_f7xey")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=506909235]
+z_index = 1
+z_as_relative = false
+tile_set = ExtResource("2_f7xey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLayer" unique_id=1020575944]
+shape = SubResource("RectangleShape2D_f7xey")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=2089232816]
+
+[node name="Hazards" type="Node2D" parent="." unique_id=1245541318]
+
+[node name="Decorations" type="Node2D" parent="." unique_id=1273144784]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=335503375]
