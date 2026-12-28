@@ -526,17 +526,19 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(57.5, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_me3gr"]
 size = Vector2(55, 110)
 
 [node name="Main" type="Node2D" unique_id=2129779623]
 script = ExtResource("1_siygm")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=605513325]
-z_index = 1
+z_index = 2
 z_as_relative = false
 scale = Vector2(0.5, 0.5)
 collision_mask = 2
-safe_margin = 0.001
 script = ExtResource("2_qqvsf")
 metadata/_custom_type_script = "uid://b6l3t34bwjx2l"
 
@@ -559,7 +561,16 @@ rotation = 1.2479104
 script = ExtResource("14_aencf")
 
 [node name="BodyHitbox" type="CollisionShape2D" parent="Player" unique_id=1969237319]
+z_index = 2
+position = Vector2(1.25, 40)
 shape = SubResource("RectangleShape2D_h2yge")
+one_way_collision_margin = 15.5
+one_way_collision_direction = Vector2(0, -1)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1377360009]
 zoom = Vector2(1.5, 1.5)
+
+[node name="Hurtbox" type="Area2D" parent="Player" unique_id=930137698]
+
+[node name="Hurtbox" type="CollisionShape2D" parent="Player/Hurtbox" unique_id=1520447149]
+shape = SubResource("RectangleShape2D_me3gr")

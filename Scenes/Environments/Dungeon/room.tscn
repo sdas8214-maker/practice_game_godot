@@ -5,8 +5,6 @@
 
 [node name="Room" type="Node2D" unique_id=1501228619]
 script = ExtResource("1_g4hdk")
-room_width = 24
-room_height = 24
 
 [node name="FloorLayer" type="TileMapLayer" parent="." unique_id=374611730]
 tile_set = ExtResource("2_f7xey")

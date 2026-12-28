@@ -1,27 +1,32 @@
 extends Node2D
 class_name DungeonGenerator
 
-@export var room_scene: PackedScene
-@export var player_scene: PackedScene
+@export var room_scene: PackedScene = preload("res://Scenes/Environments/Dungeon/room.tscn")
+@export var player_scene: PackedScene = preload("res://Scenes/Characters/Player/player.tscn")
 
 @export var room_count: int = 1
 @export var room_width: int = 72
 @export var room_height: int = 40
 @export var tile_size: int = 16
 
+@export var atlas_source_ids: Array[int] = [0, 1]
+
 func _ready() -> void:
 	generate_dungeon()
 
 
 func generate_dungeon() -> void:
-	var first_room: RoomGenerator
+	print("Generating dungeon...")
 
 	for i in range(room_count):
-		var room = room_scene.instantiate() as RoomGenerator
+		var room = room_scene.instantiate()
 
 		room.room_width = room_width
 		room.room_height = room_height
+		room.tile_source_id = atlas_source_ids.pick_random()
 		room.is_boss_room = (i + 1) % 5 == 0
+
+		print("Room ", i, " | Atlas source: ", room.tile_source_id)
 
 		room.position = Vector2(
 			i * room_width * tile_size,
@@ -30,11 +35,10 @@ func generate_dungeon() -> void:
 
 		add_child(room)
 
-		if i == 0:
-			first_room = room
-
-	if first_room != null:
-		spawn_player(first_room)
+		print("Dungeon generation complete.")
+		
+		if room != null:
+			spawn_player(room)
 
 
 func spawn_player(room: RoomGenerator) -> void:

@@ -5,10 +5,13 @@ class_name RoomGenerator
 @export var room_width: int = 72
 @export var room_height: int = 40
 
-@export var tile_source_id: int = 0
+var tile_source_id: int = 0
 
 @export var floor_atlas_coords: Array[Vector2i] = [
-	Vector2i(1, 2)
+	Vector2i(1, 6),
+	Vector2i(2, 6),
+	Vector2i(4, 6),
+	Vector2i(2,10)
 ]
 
 @export var top_wall_tiles: Array[Vector2i] = [Vector2i(2,0)]
@@ -22,8 +25,9 @@ class_name RoomGenerator
 @export var obstacle_atlas_coords: Array[Vector2i] = [
 	Vector2i(6, 4),
 	Vector2i(8, 4),
-	Vector2i(10, 4),
-	Vector2i(1,7)
+	Vector2i(1,7),
+	Vector2i(5,10),
+	Vector2i(2,2)
 ]
 
 @export var obstacle_count: int = 24
@@ -49,14 +53,14 @@ func generate_room(is_boss: bool = false) -> void:
 		push_error("RoomGenerator: TileSet is not assigned.")
 		return
 
-	var atlas = wall_layer.tile_set.get_source(tile_source_id) as TileSetAtlasSource
+	var atlas = floor_layer.tile_set.get_source(tile_source_id) as TileSetAtlasSource
 
 	if atlas == null:
-		push_error("RoomGenerator: Invalid TileSet atlas source ID.")
+		push_error("RoomGenerator: Invalid atlas source ID: " + str(tile_source_id))
 		return
 
-	if room_width < 10 or room_height < 10:
-		push_error("RoomGenerator: Room dimensions are too small.")
+	if wall_layer.tile_set != floor_layer.tile_set:
+		push_error("RoomGenerator: Floor and wall layers use different TileSets.")
 		return
 
 	floor_layer.clear()
@@ -100,14 +104,20 @@ func generate_floor(atlas: TileSetAtlasSource) -> void:
 		)
 		return
 
+	var selected_tiles: Array[Vector2i] = floor_atlas_coords.duplicate()
+	selected_tiles.shuffle()
+
+	var selected_count = rng.randi_range(2, min(3, selected_tiles.size()))
+	selected_tiles = selected_tiles.slice(0, selected_count)
+
 	for y in range(0, room_height, tile_size.y):
 		for x in range(0, room_width, tile_size.x):
-			var coords = floor_atlas_coords.pick_random()
+			var coords = selected_tiles.pick_random()
 
 			floor_layer.set_cell(
-			Vector2i(x, y),
-			tile_source_id,
-			coords
+				Vector2i(x, y),
+				tile_source_id,
+				coords
 			)
 
 
