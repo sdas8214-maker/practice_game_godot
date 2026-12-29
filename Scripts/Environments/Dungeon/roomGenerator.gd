@@ -92,31 +92,24 @@ func generate_floor() -> void:
 
 			floor_cells.append(cell)
 
-			if rng.randf() < 0.002:
+			if rng.randf() < 0.001:
 				cracked_cells.append(cell)
 				
-			if rng.randf() < 0.002:
+			if rng.randf() < 0.001:
 				wall_cells.append(cell)
 
-	# Generate ordinary floor first.
-	floor_layer.set_cells_terrain_connect(
-		floor_cells,
-		selected_terrain_set_id,
-		0
-	)
+	match tile_source_id:
+		1:
+			generate_source_1_floor(floor_cells, wall_cells, cracked_cells)
 
-	floor_layer.set_cells_terrain_connect(
-			wall_cells,
-			selected_terrain_set_id,
-			1
-		)
-	
-	# Replace selected cells with cracked terrain.
-	floor_layer.set_cells_terrain_connect(
-		cracked_cells,
-		selected_terrain_set_id,
-		2
-	)
+		2:
+			generate_source_2_floor(floor_cells, wall_cells, cracked_cells)
+
+		3:
+			generate_source_3_floor(floor_cells, wall_cells, cracked_cells)
+
+		_:
+			push_error("RoomGenerator: Unsupported atlas source ID.")
 	
 
 	for cell in floor_layer.get_used_cells():
@@ -134,7 +127,34 @@ func generate_floor() -> void:
 					" | Physics layer: ", physics_layer
 				)
 
+func generate_source_1_floor(
+	floor_cells: Array[Vector2i],
+	wall_cells: Array[Vector2i],
+	cracked_cells: Array[Vector2i]
+) -> void:
+	floor_layer.set_cells_terrain_connect(floor_cells, 0, 0)
+	floor_layer.set_cells_terrain_connect(wall_cells, 0, 1)
+	floor_layer.set_cells_terrain_connect(cracked_cells, 0, 2)
 
+
+func generate_source_2_floor(
+	floor_cells: Array[Vector2i],
+	wall_cells: Array[Vector2i],
+	cracked_cells: Array[Vector2i]
+) -> void:
+	floor_layer.set_cells_terrain_connect(floor_cells, 0, 3)
+	floor_layer.set_cells_terrain_connect(wall_cells, 0, 4)
+	floor_layer.set_cells_terrain_connect(cracked_cells, 0, 5)
+
+
+func generate_source_3_floor(
+	floor_cells: Array[Vector2i],
+	wall_cells: Array[Vector2i],
+	cracked_cells: Array[Vector2i]
+) -> void:
+	floor_layer.set_cells_terrain_connect(floor_cells, 0, 6)
+	floor_layer.set_cells_terrain_connect(wall_cells, 0, 7)
+	floor_layer.set_cells_terrain_connect(cracked_cells, 0, 8)
 # --------------------------------------------------
 # OBSTACLES
 # --------------------------------------------------
