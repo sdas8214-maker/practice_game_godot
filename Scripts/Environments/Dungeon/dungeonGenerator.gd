@@ -9,7 +9,7 @@ class_name DungeonGenerator
 @export var room_height: int = 40
 @export var tile_size: int = 16
 
-@export var atlas_source_ids: Array[int] = [0, 1]
+@export var atlas_source_ids: Array[int] = [1]
 
 func _ready() -> void:
 	generate_dungeon()

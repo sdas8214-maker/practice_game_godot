@@ -7,17 +7,13 @@ class_name RoomGenerator
 
 var tile_source_id: int = 0
 
-@export var floor_atlas_coords: Array[Vector2i] = [
-	Vector2i(1, 6),
-	Vector2i(2, 6),
-	Vector2i(4, 6),
-	Vector2i(2,10)
-]
+@export var terrain_set_ids: Array[int] = [0]
+var selected_terrain_set_id: int
 
-@export var top_wall_tiles: Array[Vector2i] = [Vector2i(2,0)]
-@export var bottom_wall_tiles: Array[Vector2i] = [Vector2i(2,5)]
-@export var left_wall_tiles: Array[Vector2i] = [Vector2i(0,2)]
-@export var right_wall_tiles: Array[Vector2i] = [Vector2i(0,2)]
+@export var top_wall_tiles: Array[Vector2i] = [Vector2i(2, 0)]
+@export var bottom_wall_tiles: Array[Vector2i] = [Vector2i(2, 5)]
+@export var left_wall_tiles: Array[Vector2i] = [Vector2i(0, 2)]
+@export var right_wall_tiles: Array[Vector2i] = [Vector2i(0, 2)]
 
 @export var left_wall_alternatives: Array[int] = [1]
 @export var right_wall_alternatives: Array[int] = [1]
@@ -25,9 +21,9 @@ var tile_source_id: int = 0
 @export var obstacle_atlas_coords: Array[Vector2i] = [
 	Vector2i(6, 4),
 	Vector2i(8, 4),
-	Vector2i(1,7),
-	Vector2i(5,10),
-	Vector2i(2,2)
+	Vector2i(1, 7),
+	Vector2i(5, 10),
+	Vector2i(2, 2)
 ]
 
 @export var obstacle_count: int = 24
@@ -53,14 +49,21 @@ func generate_room(is_boss: bool = false) -> void:
 		push_error("RoomGenerator: TileSet is not assigned.")
 		return
 
+	if wall_layer.tile_set != floor_layer.tile_set:
+		push_error("RoomGenerator: Floor and wall layers use different TileSets.")
+		return
+
+
 	var atlas = floor_layer.tile_set.get_source(tile_source_id) as TileSetAtlasSource
 
 	if atlas == null:
 		push_error("RoomGenerator: Invalid atlas source ID: " + str(tile_source_id))
 		return
 
-	if wall_layer.tile_set != floor_layer.tile_set:
-		push_error("RoomGenerator: Floor and wall layers use different TileSets.")
+	selected_terrain_set_id = terrain_set_ids.pick_random()
+
+	if selected_terrain_set_id < 0 or selected_terrain_set_id >= floor_layer.tile_set.get_terrain_sets_count():
+		push_error("RoomGenerator: Invalid terrain set ID: " + str(selected_terrain_set_id))
 		return
 
 	floor_layer.clear()
@@ -69,56 +72,67 @@ func generate_room(is_boss: bool = false) -> void:
 	entrance_cell = Vector2i(0, room_height / 2)
 	exit_cell = Vector2i(room_width - 1, room_height / 2)
 
-	generate_floor(atlas)
+	generate_floor()
 	generate_boundaries(atlas)
 	generate_obstacles(is_boss, atlas)
 
 
 # --------------------------------------------------
-# FLOOR
+# FLOOR AUTOTILING
 # --------------------------------------------------
 
-func generate_floor(atlas: TileSetAtlasSource) -> void:
-	if floor_atlas_coords.is_empty():
-		push_error("RoomGenerator: No floor tiles configured.")
-		return
+func generate_floor() -> void:
+	var floor_cells: Array[Vector2i] = []
+	var cracked_cells: Array[Vector2i] = []
+	var wall_cells: Array[Vector2i] = []
 
-	var tile_size = atlas.get_tile_size_in_atlas(floor_atlas_coords[0])
+	for y in range(room_height):
+		for x in range(room_width):
+			var cell = Vector2i(x, y)
 
-	for coords in floor_atlas_coords:
-		if not atlas.has_tile(coords):
-			push_error("RoomGenerator: Invalid floor tile: " + str(coords))
-			return
+			floor_cells.append(cell)
 
-		if atlas.get_tile_size_in_atlas(coords) != tile_size:
-			push_error("RoomGenerator: All floor tiles must have the same dimensions.")
-			return
+			if rng.randf() < 0.002:
+				cracked_cells.append(cell)
+				
+			if rng.randf() < 0.002:
+				wall_cells.append(cell)
 
-	if room_width % tile_size.x != 0 or room_height % tile_size.y != 0:
-		push_error(
-			"RoomGenerator: Floor tiles of size "
-			+ str(tile_size)
-			+ " cannot exactly fill a room of size "
-			+ str(Vector2i(room_width, room_height))
-			+ ". Adjust room dimensions or floor tiles."
+	# Generate ordinary floor first.
+	floor_layer.set_cells_terrain_connect(
+		floor_cells,
+		selected_terrain_set_id,
+		0
+	)
+
+	floor_layer.set_cells_terrain_connect(
+			wall_cells,
+			selected_terrain_set_id,
+			1
 		)
-		return
+	
+	# Replace selected cells with cracked terrain.
+	floor_layer.set_cells_terrain_connect(
+		cracked_cells,
+		selected_terrain_set_id,
+		2
+	)
+	
 
-	var selected_tiles: Array[Vector2i] = floor_atlas_coords.duplicate()
-	selected_tiles.shuffle()
+	for cell in floor_layer.get_used_cells():
+		var tile_data = floor_layer.get_cell_tile_data(cell)
 
-	var selected_count = rng.randi_range(2, min(3, selected_tiles.size()))
-	selected_tiles = selected_tiles.slice(0, selected_count)
+		if tile_data == null:
+			continue
 
-	for y in range(0, room_height, tile_size.y):
-		for x in range(0, room_width, tile_size.x):
-			var coords = selected_tiles.pick_random()
-
-			floor_layer.set_cell(
-				Vector2i(x, y),
-				tile_source_id,
-				coords
-			)
+		for physics_layer in range(floor_layer.tile_set.get_physics_layers_count()):
+			if tile_data.get_collision_polygons_count(physics_layer) > 0:
+				print(
+					"Floor collision | Cell: ", cell,
+					" | Source ID: ", floor_layer.get_cell_source_id(cell),
+					" | Atlas coordinates: ", floor_layer.get_cell_atlas_coords(cell),
+					" | Physics layer: ", physics_layer
+				)
 
 
 # --------------------------------------------------
@@ -162,7 +176,6 @@ func generate_obstacles(is_boss: bool, atlas: TileSetAtlasSource) -> void:
 			):
 				continue
 
-			# Reserve the entire obstacle footprint.
 			for x in range(obstacle_size.x):
 				for y in range(obstacle_size.y):
 					occupied_cells[Vector2i(start_x + x, start_y + y)] = true
@@ -174,7 +187,7 @@ func generate_obstacles(is_boss: bool, atlas: TileSetAtlasSource) -> void:
 
 		if not placed:
 			push_warning("RoomGenerator: Could not place obstacle " + str(i + 1))
-			
+
 
 # --------------------------------------------------
 # BOUNDARIES
@@ -232,8 +245,9 @@ func place_horizontal_wall(
 	tiles: Array[Vector2i],
 	atlas: TileSetAtlasSource
 ) -> void:
-
-	var sequence = build_tile_sequence(tiles, room_width, true, false, atlas)
+	var sequence = build_tile_sequence(
+		tiles, room_width, true, false, atlas
+	)
 
 	if sequence.is_empty():
 		return
@@ -260,13 +274,8 @@ func place_vertical_wall_segment(
 	alternatives: Array[int],
 	atlas: TileSetAtlasSource
 ) -> void:
-
 	var sequence = build_tile_sequence(
-		tiles,
-		segment_length,
-		false,
-		true,
-		atlas
+		tiles, segment_length, false, true, atlas
 	)
 
 	if sequence.is_empty():
@@ -298,7 +307,6 @@ func build_tile_sequence(
 	rotated: bool,
 	atlas: TileSetAtlasSource
 ) -> Array[int]:
-
 	var can_fill: Array[bool] = []
 	can_fill.resize(total_length + 1)
 	can_fill[0] = true
@@ -358,7 +366,6 @@ func get_wall_tile_size(
 	rotated: bool,
 	atlas: TileSetAtlasSource
 ) -> Vector2i:
-
 	var size = atlas.get_tile_size_in_atlas(coords)
 
 	if rotated:
@@ -367,6 +374,9 @@ func get_wall_tile_size(
 	return size
 
 
+# --------------------------------------------------
+# OBSTACLE VALIDATION
+# --------------------------------------------------
 
 func can_place_obstacle(
 	start_x: int,
@@ -374,10 +384,8 @@ func can_place_obstacle(
 	size: Vector2i,
 	occupied_cells: Dictionary
 ) -> bool:
-
 	var midpoint = room_height / 2
 
-	# Keep the entrance and exit corridors clear.
 	var overlaps_doorway = (
 		start_y <= midpoint + 2
 		and start_y + size.y > midpoint - 2
@@ -390,7 +398,6 @@ func can_place_obstacle(
 	if overlaps_doorway:
 		return false
 
-	# Prevent obstacles from overlapping each other.
 	for x in range(size.x):
 		for y in range(size.y):
 			var cell = Vector2i(start_x + x, start_y + y)
@@ -410,7 +417,6 @@ func place_tile(
 	atlas_coords: Vector2i,
 	alternative_id: int = 0
 ) -> void:
-
 	wall_layer.set_cell(
 		cell,
 		tile_source_id,
