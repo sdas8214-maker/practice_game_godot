@@ -8,7 +8,7 @@ size = Vector2(51, 16)
 
 [node name="Sword" type="Node2D" unique_id=379555869]
 script = ExtResource("1_v4uo3")
-combo_grace_seconds = 0.5
+combo_return_animation = &"umbrella_return"
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=432496287]
 position = Vector2(40, 0)

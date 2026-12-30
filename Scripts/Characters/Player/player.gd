@@ -71,9 +71,8 @@ func _update_swing_effect() -> void:
 			var progress := t / animation_player.current_animation_length
 			intensity = smoothstep(0.28, 0.53, progress) * (1.0 - smoothstep(0.66, 0.87, progress))
 			intensity = maxf(intensity, 0.5 * smoothstep(0.72, 0.83, progress) * (1.0 - smoothstep(0.9, 1.0, progress)))
-		"idle", "walk":
-			# The first swing blends back to the resting pivot after the combo window.
-			intensity = 0.65 * smoothstep(0.0, 20.0, weapon_pivot.position.length())
+		"umbrella_return":
+			intensity = 0.65 * smoothstep(0.0, 0.08, t) * smoothstep(0.0, 20.0, weapon_pivot.position.length())
 
 	if intensity <= 0.0:
 		swing_trail.clear_points()
@@ -164,11 +163,11 @@ func _process(delta: float) -> void:
 	movement.move(direction)
 	if not combat.is_attacking:
 		var desired_animation: StringName = &"idle" if direction == Vector2.ZERO else &"walk"
-		# Let the body move while the umbrella holds its follow-up pose.
+		# Body movement can change without interrupting the umbrella's descent.
 		var body_changed := animated_sprite_2d.animation != desired_animation
 		if body_changed:
 			animated_sprite_2d.play(desired_animation)
-		if not equipped_weapon.holding_combo_pose() and (body_changed or animation_player.assigned_animation != desired_animation):
+		if not equipped_weapon.is_returning() and (body_changed or animation_player.assigned_animation != desired_animation):
 			animation_player.play(desired_animation)
 
 	if Input.is_action_just_pressed("attack"):
@@ -191,7 +190,6 @@ func _dash(direction: Vector2) -> void:
 	swing_trail.clear_points()
 	swing_samples.clear()
 	_clear_effect_light()
-	equipped_weapon.combo_grace = null
 	velocity = Vector2.ZERO
 	animation_player.stop()
 	weapon_holder.hide()

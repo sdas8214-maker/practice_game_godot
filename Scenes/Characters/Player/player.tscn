@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://b1y1v8ek7hkbm" path="res://Assets/Sprites/Player/Idle/idle.png" id="3_eiaiy"]
 [ext_resource type="Texture2D" uid="uid://dw77acjqx47ha" path="res://Assets/Sprites/Player/Idle/dash.png" id="3_nafmd"]
 [ext_resource type="Texture2D" uid="uid://syefp2m5dq24" path="res://Assets/Sprites/Player/Idle/dash_recovery.png" id="4_46w32"]
-[ext_resource type="Texture2D" uid="uid://im0x1qxyn81m" path="res://Assets/Sprites/Player/Idle/murk.png" id="10_xcbxy"]
 [ext_resource type="Script" uid="uid://clu2vcqrk0kxq" path="res://Scripts/Characters/Player/weaponPivot.gd" id="14_aencf"]
 [ext_resource type="Texture2D" uid="uid://cf231uqij1k5x" path="res://Assets/Sprites/Player/Run/run_01.png" id="21_eiaiy"]
 [ext_resource type="Texture2D" uid="uid://b5npbv8fk52tn" path="res://Assets/Sprites/Player/Run/run_02.png" id="22_cflke"]
@@ -162,7 +161,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_1bvp3"]
 resource_name = "sword_swing_1"
-length = 0.4
+length = 0.39999999999999997
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -355,6 +354,30 @@ tracks/2/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_umbrella_return"]
+resource_name = "umbrella_return"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals/WeaponHolder/WeaponPivot:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(36, -40), Vector2(29, -33), Vector2(22, -20), Vector2(9, -6), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visuals/WeaponHolder/WeaponPivot:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.32, 0.51, 1.04, 1.56, 1.7383479]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1bvp3"]
 _data = {
 &"RESET": SubResource("Animation_0xm2m"),
@@ -363,6 +386,7 @@ _data = {
 &"sword_swing_1": SubResource("Animation_1bvp3"),
 &"sword_swing_2": SubResource("Animation_p6wb4"),
 &"sword_swing_3": SubResource("Animation_me3gr"),
+&"umbrella_return": SubResource("Animation_umbrella_return"),
 &"walk": SubResource("Animation_cvakg")
 }
 
@@ -486,12 +510,12 @@ region = Rect2(1680, 0, 240, 160)
 atlas = ExtResource("3_eiaiy")
 region = Rect2(1920, 0, 240, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7x37g"]
-atlas = ExtResource("10_xcbxy")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5nky"]
+atlas = ExtResource("3_nafmd")
 region = Rect2(0, 0, 240, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pr2lv"]
-atlas = ExtResource("10_xcbxy")
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcbxy"]
+atlas = ExtResource("3_nafmd")
 region = Rect2(0, 0, 240, 160)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y3fvr"]
@@ -629,7 +653,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7x37g")
+"texture": SubResource("AtlasTexture_c5nky")
 }],
 "loop": 0,
 "name": &"sword_swing_1",
@@ -637,7 +661,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_pr2lv")
+"texture": SubResource("AtlasTexture_xcbxy")
 }],
 "loop": 0,
 "name": &"sword_swing_2",
@@ -709,7 +733,7 @@ metadata/_custom_type_script = "uid://b6l3t34bwjx2l"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player/Visuals" unique_id=635424557]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_1bvp3")
-blend_times = [&"sword_swing_1", &"idle", 0.15, &"sword_swing_1", &"walk", 0.15]
+blend_times = [&"umbrella_return", &"walk", 0.08]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/Visuals" unique_id=443167782]
 z_index = -1
