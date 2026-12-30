@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cti4vn585yt48" path="res://main.gd" id="1_siygm"]
 [ext_resource type="Script" uid="uid://d2cbb26lb61tv" path="res://Scripts/Characters/Player/player.gd" id="2_qqvsf"]
+[ext_resource type="Texture2D" uid="uid://b1y1v8ek7hkbm" path="res://Assets/Sprites/Player/Idle/idle.png" id="3_eiaiy"]
 [ext_resource type="Texture2D" uid="uid://pnuc4s1x2a0l" path="res://Assets/Sprites/Player/Attacks/Sword/attack1_quick_slash_01.png" id="4_aencf"]
 [ext_resource type="Texture2D" uid="uid://c3xgqvsia6550" path="res://Assets/Sprites/Player/Roll/roll_01.png" id="4_xcbxy"]
 [ext_resource type="Texture2D" uid="uid://cmeksf6hr2eqg" path="res://Assets/Sprites/Player/Roll/roll_02.png" id="5_7x37g"]
@@ -10,16 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://bl0ex1yiwn3sa" path="res://Assets/Sprites/Player/Roll/roll_03.png" id="6_pr2lv"]
 [ext_resource type="Texture2D" uid="uid://c7ti8kbj548u2" path="res://Assets/Sprites/Player/Roll/roll_04.png" id="7_cvakg"]
 [ext_resource type="Texture2D" uid="uid://5tehnickykjv" path="res://Assets/Sprites/Player/Attacks/Sword/attack1_quick_slash_04.png" id="7_xcbxy"]
-[ext_resource type="Texture2D" uid="uid://djjx0vx8ym5fd" path="res://Assets/Sprites/Player/Idle/idle_01.png" id="8_7x37g"]
 [ext_resource type="Texture2D" uid="uid://bc6vjrhk3wtdf" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_01.png" id="9_pr2lv"]
 [ext_resource type="Texture2D" uid="uid://dtu8hbs4ynuch" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_02.png" id="10_cvakg"]
 [ext_resource type="Texture2D" uid="uid://pwnoeo8lucue" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_03.png" id="11_othne"]
 [ext_resource type="Texture2D" uid="uid://ds0rdfakfbwtf" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_04.png" id="12_a7o8c"]
 [ext_resource type="Texture2D" uid="uid://c2iomgsw6eano" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_05.png" id="13_23420"]
 [ext_resource type="Script" uid="uid://clu2vcqrk0kxq" path="res://Scripts/Characters/Player/weaponPivot.gd" id="14_aencf"]
-[ext_resource type="Texture2D" uid="uid://bda7tk35xsboi" path="res://Assets/Sprites/Player/Idle/idle_02.png" id="18_61squ"]
-[ext_resource type="Texture2D" uid="uid://rf1n2m0cfunn" path="res://Assets/Sprites/Player/Idle/idle_03.png" id="19_nafmd"]
-[ext_resource type="Texture2D" uid="uid://dk87jlueb853p" path="res://Assets/Sprites/Player/Idle/idle_04.png" id="20_46w32"]
 [ext_resource type="Texture2D" uid="uid://cf231uqij1k5x" path="res://Assets/Sprites/Player/Run/run_01.png" id="21_eiaiy"]
 [ext_resource type="Texture2D" uid="uid://b5npbv8fk52tn" path="res://Assets/Sprites/Player/Run/run_02.png" id="22_cflke"]
 [ext_resource type="Texture2D" uid="uid://cmvce3l37mkpt" path="res://Assets/Sprites/Player/Run/run_03.png" id="23_4yec0"]
@@ -382,20 +379,71 @@ _data = {
 &"walk": SubResource("Animation_cvakg")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiaiy"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(0, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cflke"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(240, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yec0"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(480, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_me3gr"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(720, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iqoh"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(960, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gii1i"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(1200, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ujki"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(1440, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs6v2"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(1680, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywskp"]
+atlas = ExtResource("3_eiaiy")
+region = Rect2(1920, 0, 240, 160)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ywskp"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_7x37g")
+"texture": SubResource("AtlasTexture_eiaiy")
 }, {
 "duration": 1.0,
-"texture": ExtResource("18_61squ")
+"texture": SubResource("AtlasTexture_cflke")
 }, {
 "duration": 1.0,
-"texture": ExtResource("19_nafmd")
+"texture": SubResource("AtlasTexture_4yec0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("20_46w32")
+"texture": SubResource("AtlasTexture_me3gr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2iqoh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gii1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ujki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gs6v2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywskp")
 }],
 "loop": 1,
 "name": &"idle",
@@ -531,7 +579,7 @@ size = Vector2(57.5, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_me3gr"]
 size = Vector2(55, 110)
 
-[node name="Main" type="Node2D" unique_id=2129779623]
+[node name="Character" type="Node2D" unique_id=2129779623]
 script = ExtResource("1_siygm")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=605513325]
@@ -551,7 +599,8 @@ libraries/ = SubResource("AnimationLibrary_1bvp3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/Visuals" unique_id=443167782]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_ywskp")
-animation = &"sword_swing_3"
+animation = &"idle"
+frame_progress = 0.17413011
 
 [node name="WeaponHolder" type="Node2D" parent="Player/Visuals" unique_id=1962255208]
 
@@ -561,6 +610,7 @@ rotation = 1.2479104
 script = ExtResource("14_aencf")
 
 [node name="BodyHitbox" type="CollisionShape2D" parent="Player" unique_id=1969237319]
+visible = false
 z_index = 2
 position = Vector2(1.25, 40)
 shape = SubResource("RectangleShape2D_h2yge")
@@ -571,6 +621,7 @@ one_way_collision_direction = Vector2(0, -1)
 zoom = Vector2(1.5, 1.5)
 
 [node name="Hurtbox" type="Area2D" parent="Player" unique_id=930137698]
+visible = false
 
 [node name="Hurtbox" type="CollisionShape2D" parent="Player/Hurtbox" unique_id=1520447149]
 shape = SubResource("RectangleShape2D_me3gr")
