@@ -20,13 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://cmvce3l37mkpt" path="res://Assets/Sprites/Player/Run/run_03.png" id="23_4yec0"]
 [ext_resource type="Texture2D" uid="uid://dgl5r22ed55fo" path="res://Assets/Sprites/Player/Attacks/Sword/attack3_spin_attack_01.png" id="24_2iqoh"]
 [ext_resource type="Texture2D" uid="uid://omouygsine0w" path="res://Assets/Sprites/Player/Run/run_04.png" id="24_me3gr"]
-[ext_resource type="Texture2D" uid="uid://b52dyc4dtaeqh" path="res://Assets/Sprites/Player/Walk/walk_01.png" id="25_2iqoh"]
 [ext_resource type="Texture2D" uid="uid://dn76q0qxl3ljv" path="res://Assets/Sprites/Player/Attacks/Sword/attack3_spin_attack_02.png" id="25_gii1i"]
 [ext_resource type="Texture2D" uid="uid://b4j5fk7n54ww6" path="res://Assets/Sprites/Player/Attacks/Sword/attack3_spin_attack_03.png" id="26_1ujki"]
-[ext_resource type="Texture2D" uid="uid://dbpygwjd6cw2s" path="res://Assets/Sprites/Player/Walk/walk_02.png" id="26_gii1i"]
-[ext_resource type="Texture2D" uid="uid://bambjrgixhghi" path="res://Assets/Sprites/Player/Walk/walk_03.png" id="27_1ujki"]
 [ext_resource type="Texture2D" uid="uid://frao0he2cflb" path="res://Assets/Sprites/Player/Attacks/Sword/attack3_spin_attack_04.png" id="27_gs6v2"]
-[ext_resource type="Texture2D" uid="uid://ccn740ev6p4e3" path="res://Assets/Sprites/Player/Walk/walk_04.png" id="28_gs6v2"]
 [ext_resource type="Texture2D" uid="uid://bx84gx336l8tm" path="res://Assets/Sprites/Player/Attacks/Sword/attack3_spin_attack_05.png" id="28_ywskp"]
 [ext_resource type="Texture2D" uid="uid://w0rm6nmxwnsv" path="res://Assets/Sprites/Player/Attacks/Sword/attack3_spin_attack_06.png" id="29_gelu2"]
 
@@ -42,7 +38,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-9, 22)]
+"values": [Vector2(-1.9073486e-06, 1.9073486e-06)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -336,10 +332,10 @@ tracks/0/path = NodePath("Visuals/WeaponHolder/WeaponPivot:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(16, 19), Vector2(18, 13), Vector2(8, 15), Vector2(18, 13), Vector2(16, 19)]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -348,10 +344,10 @@ tracks/1/path = NodePath("Visuals/WeaponHolder/WeaponPivot:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [0.80285144, 0.4904375, 0.80285144, 0.6684611, 0.80285144]
+"values": [1.5568336927789417, 1.897172896917836, 1.6580627893946132, 1.53588974175501]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -497,6 +493,10 @@ region = Rect2(1680, 0, 240, 160)
 atlas = ExtResource("3_eiaiy")
 region = Rect2(1920, 0, 240, 160)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3fvr"]
+atlas = ExtResource("3_nafmd")
+region = Rect2(0, 0, 240, 160)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ywskp"]
 animations = [{
 "frames": [{
@@ -581,13 +581,13 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eiaiy")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_cflke")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_4yec0")
 }, {
-"duration": 1.0,
+"duration": 0.8,
 "texture": SubResource("AtlasTexture_me3gr")
 }, {
 "duration": 1.0,
@@ -700,16 +700,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("25_2iqoh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("26_gii1i")
-}, {
-"duration": 1.0,
-"texture": ExtResource("27_1ujki")
-}, {
-"duration": 1.0,
-"texture": ExtResource("28_gs6v2")
+"texture": SubResource("AtlasTexture_y3fvr")
 }],
 "loop": 1,
 "name": &"walk",
@@ -726,7 +717,7 @@ size = Vector2(55, 110)
 script = ExtResource("1_siygm")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=605513325]
-z_index = 2
+z_index = 3
 z_as_relative = false
 scale = Vector2(0.5, 0.5)
 collision_mask = 2
@@ -742,12 +733,12 @@ libraries/ = SubResource("AnimationLibrary_1bvp3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/Visuals" unique_id=443167782]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_ywskp")
-animation = &"dash_start"
+animation = &"walk"
 
 [node name="WeaponHolder" type="Node2D" parent="Player/Visuals" unique_id=1962255208]
 
 [node name="WeaponPivot" type="Node2D" parent="Player/Visuals/WeaponHolder" unique_id=1188322381]
-position = Vector2(-9, 22)
+position = Vector2(-1.9073486e-06, 1.9073486e-06)
 rotation = 1.2479104
 script = ExtResource("14_aencf")
 
