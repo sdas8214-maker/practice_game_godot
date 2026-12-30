@@ -1,40 +1,22 @@
 extends DefaultMovement
 class_name BipedMovement
 
-var is_rolling: bool = false
-var roll_speed: float = 600.0
-var roll_duration: float = 0.3
-var roll_cooldown: float = 0.8
-
-var roll_timer: float = 0.0
-var cooldown_timer: float = 0.0
-var roll_direction: Vector2 = Vector2.ZERO
+var dash_speed := 1500.0
+var dash_duration := 0.2
+var dash_cooldown := 0.8
+var cooldown_timer := 0.0
 
 func move(direction: Vector2) -> void:
-	if is_rolling:
-		character.velocity = roll_direction * roll_speed
-	else:
-		character.velocity = direction.normalized() * character.stats.get_stat("speed")
+	character.velocity = direction.normalized() * character.stats.get_stat("speed")
 
-func roll(direction: Vector2) -> bool:
-	if is_rolling or cooldown_timer > 0.0:
-		return false
-
-	if direction == Vector2.ZERO:
-		return false
-
-	is_rolling = true
-	roll_direction = direction.normalized()
-	roll_timer = roll_duration
-	cooldown_timer = roll_cooldown
-	
-	return true
+func dash(direction: Vector2) -> void:
+	cooldown_timer = dash_cooldown
+	var ticks := maxi(1, roundi(dash_duration * Engine.physics_ticks_per_second))
+	for tick in ticks:
+		await character.get_tree().physics_frame
+		character.velocity = direction.normalized() * dash_speed
+	await character.get_tree().physics_frame
+	character.velocity = Vector2.ZERO
 
 func update(delta: float) -> void:
-	if is_rolling:
-		roll_timer -= delta
-		if roll_timer <= 0.0:
-			is_rolling = false
-
-	if cooldown_timer > 0.0:
-		cooldown_timer -= delta
+	cooldown_timer = maxf(0.0, cooldown_timer - delta)
