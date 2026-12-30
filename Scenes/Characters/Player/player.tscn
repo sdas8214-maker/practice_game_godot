@@ -5,15 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b1y1v8ek7hkbm" path="res://Assets/Sprites/Player/Idle/idle.png" id="3_eiaiy"]
 [ext_resource type="Texture2D" uid="uid://dw77acjqx47ha" path="res://Assets/Sprites/Player/Idle/dash.png" id="3_nafmd"]
 [ext_resource type="Texture2D" uid="uid://syefp2m5dq24" path="res://Assets/Sprites/Player/Idle/dash_recovery.png" id="4_46w32"]
-[ext_resource type="Texture2D" uid="uid://pnuc4s1x2a0l" path="res://Assets/Sprites/Player/Attacks/Sword/attack1_quick_slash_01.png" id="4_aencf"]
-[ext_resource type="Texture2D" uid="uid://bu63w3dylc1r7" path="res://Assets/Sprites/Player/Attacks/Sword/attack1_quick_slash_02.png" id="5_rtkie"]
-[ext_resource type="Texture2D" uid="uid://4ttjhjwdgy0c" path="res://Assets/Sprites/Player/Attacks/Sword/attack1_quick_slash_03.png" id="6_c5nky"]
-[ext_resource type="Texture2D" uid="uid://5tehnickykjv" path="res://Assets/Sprites/Player/Attacks/Sword/attack1_quick_slash_04.png" id="7_xcbxy"]
-[ext_resource type="Texture2D" uid="uid://bc6vjrhk3wtdf" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_01.png" id="9_pr2lv"]
-[ext_resource type="Texture2D" uid="uid://dtu8hbs4ynuch" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_02.png" id="10_cvakg"]
-[ext_resource type="Texture2D" uid="uid://pwnoeo8lucue" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_03.png" id="11_othne"]
-[ext_resource type="Texture2D" uid="uid://ds0rdfakfbwtf" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_04.png" id="12_a7o8c"]
-[ext_resource type="Texture2D" uid="uid://c2iomgsw6eano" path="res://Assets/Sprites/Player/Attacks/Sword/attack2_heavy_slash_05.png" id="13_23420"]
+[ext_resource type="Texture2D" uid="uid://im0x1qxyn81m" path="res://Assets/Sprites/Player/Idle/murk.png" id="10_xcbxy"]
 [ext_resource type="Script" uid="uid://clu2vcqrk0kxq" path="res://Scripts/Characters/Player/weaponPivot.gd" id="14_aencf"]
 [ext_resource type="Texture2D" uid="uid://cf231uqij1k5x" path="res://Assets/Sprites/Player/Run/run_01.png" id="21_eiaiy"]
 [ext_resource type="Texture2D" uid="uid://b5npbv8fk52tn" path="res://Assets/Sprites/Player/Run/run_02.png" id="22_cflke"]
@@ -38,7 +30,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1.9073486e-06, 1.9073486e-06)]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -89,7 +81,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-11, 25)]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -129,7 +121,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-9, 22), Vector2(-11.999998, 26), Vector2(-24, 40), Vector2(-9, 22)]
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -178,7 +170,7 @@ tracks/0/path = NodePath("Visuals/WeaponHolder/WeaponPivot")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.1, 0.36666667),
+"times": PackedFloat32Array(0.03333334, 0.43333334),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -192,25 +184,25 @@ tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("Visuals/WeaponHolder/WeaponPivot:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0667, 0.1333, 0.2334, 0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.055, 0.105, 0.155, 0.205, 0.26, 0.325, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-9, 22), Vector2(26, 20), Vector2(26, 20), Vector2(16, 27), Vector2(26, 20), Vector2(-13, 27)]
+"values": [Vector2(0, 0), Vector2(27, 9), Vector2(48, 15), Vector2(64, 9), Vector2(74, -8), Vector2(67, -30), Vector2(48, -42), Vector2(36, -40)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Visuals/WeaponHolder/WeaponPivot:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
+tracks/2/interp = 2
+tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.0667, 0.1333, 0.2334, 0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.065, 0.105, 0.15, 0.205, 0.26, 0.325, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [1.2479104, 0.6894051, 0.6894051, 1.5603243, 0.4904375, 1.8273597]
+"values": [1.7383479, 2.66, 2.84, 2.52, 1.73, 0.84, 0.26, 0.32]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -227,6 +219,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_p6wb4"]
 resource_name = "sword_swing_2"
+length = 0.6
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -234,7 +227,7 @@ tracks/0/path = NodePath("Visuals/WeaponHolder/WeaponPivot")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.2, 0.76666665),
+"times": PackedFloat32Array(0.12, 0.46),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -248,25 +241,25 @@ tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("Visuals/WeaponHolder/WeaponPivot:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.45, 0.55, 0.6, 0.7, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.072, 0.144, 0.204, 0.276, 0.336, 0.39, 0.444, 0.486, 0.546, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(7, 31), Vector2(26.999998, 10), Vector2(13, 15.999999), Vector2(13, 15), Vector2(11.999996, 16.000002), Vector2(-48, -1.0000005), Vector2(16, 31.999998), Vector2(17, 33)]
+"values": [Vector2(36, -40), Vector2(31, -52), Vector2(33, -66), Vector2(42, -60), Vector2(62, -41), Vector2(78, -16), Vector2(74, 7), Vector2(56, 19), Vector2(39, 17), Vector2(12, 5), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Visuals/WeaponHolder/WeaponPivot:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
+tracks/2/interp = 2
+tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.45, 0.55, 0.6, 0.7, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.072, 0.144, 0.204, 0.276, 0.336, 0.39, 0.444, 0.486, 0.546, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [-2.2287855, -2.8082347, 1.0698868, -0.4904375, -1.8413223, -2.0490165, -3.1189034, 2.0053833]
+"values": [0.32, 0.06, -0.16, -0.06, 0.55, 1.49, 2.36, 2.9, 2.95, 2.12, 1.7383479]
 }
 
 [sub_resource type="Animation" id="Animation_me3gr"]
@@ -294,7 +287,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 1.9666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Vector2(27, 5), Vector2(-36.999996, 8.999999), Vector2(10, 25)]
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -493,6 +486,14 @@ region = Rect2(1680, 0, 240, 160)
 atlas = ExtResource("3_eiaiy")
 region = Rect2(1920, 0, 240, 160)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7x37g"]
+atlas = ExtResource("10_xcbxy")
+region = Rect2(0, 0, 240, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr2lv"]
+atlas = ExtResource("10_xcbxy")
+region = Rect2(0, 0, 240, 160)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_y3fvr"]
 atlas = ExtResource("3_nafmd")
 region = Rect2(0, 0, 240, 160)
@@ -628,16 +629,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_aencf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_rtkie")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_c5nky")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_xcbxy")
+"texture": SubResource("AtlasTexture_7x37g")
 }],
 "loop": 0,
 "name": &"sword_swing_1",
@@ -645,19 +637,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("9_pr2lv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_cvakg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_othne")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_a7o8c")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_23420")
+"texture": SubResource("AtlasTexture_pr2lv")
 }],
 "loop": 0,
 "name": &"sword_swing_2",
@@ -729,16 +709,16 @@ metadata/_custom_type_script = "uid://b6l3t34bwjx2l"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player/Visuals" unique_id=635424557]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_1bvp3")
+blend_times = [&"sword_swing_1", &"idle", 0.15, &"sword_swing_1", &"walk", 0.15]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/Visuals" unique_id=443167782]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_ywskp")
-animation = &"walk"
+animation = &"sword_swing_2"
 
 [node name="WeaponHolder" type="Node2D" parent="Player/Visuals" unique_id=1962255208]
 
 [node name="WeaponPivot" type="Node2D" parent="Player/Visuals/WeaponHolder" unique_id=1188322381]
-position = Vector2(-1.9073486e-06, 1.9073486e-06)
 rotation = 1.2479104
 script = ExtResource("14_aencf")
 

@@ -9,6 +9,7 @@ class_name Weapon
 @export var attack_damage_multipliers: Array[float]
 @export var special_attack_damage_multipliers: Array[float]
 @export var attack_hit_intervals: Dictionary
+@export var combo_grace_seconds := 0.0
 
 var current_attack_animations: Array[String]
 var current_attack_type: bool = false
@@ -18,6 +19,8 @@ var is_attacking: bool = false
 var combo_window_open: bool = false
 var combo_queued: bool = false
 var combo_index: int = 0
+var combo_grace: SceneTreeTimer
+var next_combo_index := 0
 
 var current_damage_multipliers: Array[float]
 
@@ -36,6 +39,9 @@ func setup(weapon_pivot: AnimationPlayer, sprite: AnimatedSprite2D) -> void:
 	animation_player = weapon_pivot
 	animated_sprite_2d = sprite
 
+func holding_combo_pose() -> bool:
+	return combo_grace != null and combo_grace.time_left > 0.0
+
 func attack(special: bool = false) -> void:
 	if is_attacking:
 		if special != current_attack_type:
@@ -47,7 +53,8 @@ func attack(special: bool = false) -> void:
 			combo_queued = true
 			return
 
-		if combo_window_open and combo_index < current_attack_animations.size() - 1:
+		# Buffer a quick second tap even before the animation opens its window.
+		if (combo_window_open or (not special and combo_grace_seconds > 0.0)) and combo_index < current_attack_animations.size() - 1:
 			combo_queued = true
 
 		return
@@ -55,7 +62,9 @@ func attack(special: bool = false) -> void:
 	current_attack_type = special
 	current_attack_animations = special_attack_animations if special else attack_animations
 	current_damage_multipliers = special_attack_damage_multipliers if special else attack_damage_multipliers
-	combo_index = 0
+	var resume_combo := not special and holding_combo_pose()
+	combo_index = next_combo_index if resume_combo else 0
+	combo_grace = null
 
 	if current_attack_animations.is_empty():
 		return
@@ -84,6 +93,10 @@ func attack(special: bool = false) -> void:
 		else:
 			break
 
+	# Release movement immediately while keeping the next swing available.
+	if not current_attack_type and combo_grace_seconds > 0.0 and combo_index + 1 < current_attack_animations.size():
+		next_combo_index = combo_index + 1
+		combo_grace = get_tree().create_timer(combo_grace_seconds, false)
 	combo_index = 0
 	combo_queued = false
 	combo_window_open = false
